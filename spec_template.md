@@ -1,0 +1,1 @@
+skills/specinit/spec_template.md

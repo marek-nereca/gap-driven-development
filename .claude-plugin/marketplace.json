@@ -1,0 +1,11 @@
+{
+  "name": "gap-driven-development",
+  "owner": { "name": "Marek Nereca" },
+  "plugins": [
+    {
+      "name": "gdd",
+      "source": "./",
+      "description": "Gap-driven development: spec.md is the desired state, state.md its measured mirror, the diff is the backlog."
+    }
+  ]
+}

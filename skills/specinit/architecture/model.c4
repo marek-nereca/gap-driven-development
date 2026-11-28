@@ -1,0 +1,48 @@
+// Target architecture (desired final state) — the structural counterpart of spec.md.
+// Rules:
+//   * every container, store, component and interface carries `metadata { spec '...' }` with spec.md ids;
+//   * behaviour, rules and field-level API detail stay in spec.md / OpenAPI files — `link`, don't copy;
+//   * no status tags here — status lives in status.c4 (mirrors state.md).
+//
+// Kinds (specification.c4), one per C4 level:
+//   person, system, externalSystem  ·  container, store  ·  component, interface
+
+model {
+
+  // ---------- Level 1: people and external systems ----------
+
+  user = person 'User' {
+    description 'TODO: role (from spec §1.2)'
+    metadata { spec '§1.2' }
+  }
+
+  app = system 'TODO: system name' {
+    description 'TODO: one line from spec §1.1'
+    link ../spec.md 'spec.md'
+    metadata { spec '§1.1' }
+
+    // ---------- Level 2: containers ----------
+
+    // api = container 'API' {
+    //   description '…'
+    //   technology '…'
+    //   metadata { spec 'F-01..F-03' }
+    //
+    //   // ---------- Level 3: components ----------
+    //   handler = component 'Handler' {
+    //     description '…'
+    //     metadata { spec 'F-01, BR-01' }
+    //   }
+    //   engine = interface 'Engine' {
+    //     description 'run(input) → output; impl X; fake in tests'
+    //     metadata { spec '§6.1' }
+    //   }
+    // }
+    // db = store 'Database' { technology '…'  metadata { spec '§3' } }
+  }
+
+  // ---------- Relations — label with the real endpoint / call ----------
+
+  user -> app 'TODO: what the user does'
+  // app.api.handler -> app.db 'SQL'  { metadata { spec 'F-01' } }
+}

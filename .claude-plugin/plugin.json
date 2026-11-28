@@ -1,0 +1,9 @@
+{
+  "name": "gdd",
+  "description": "Gap-driven development: keep gdd/spec.md as the desired state and gdd/state.md as its measured mirror, so the diff between them is the backlog. Skills to add to the spec, plan, implement with subagents, re-measure state and close tasks, plus an optional engineering-practices track.",
+  "author": { "name": "Marek Nereca" },
+  "license": "MIT",
+  "homepage": "https://github.com/marek-nereca/gap-driven-development",
+  "repository": "https://github.com/marek-nereca/gap-driven-development",
+  "keywords": ["spec-driven-development", "specification", "planning", "workflow", "c4", "architecture", "code-quality"]
+}

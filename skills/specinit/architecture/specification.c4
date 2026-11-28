@@ -1,0 +1,93 @@
+// C4 element kinds, status tags and shared styles.
+// Kinds map 1:1 to C4 levels so elements cannot drift to the wrong abstraction:
+//   level 1: person, system   level 2: container, store   level 3: component, interface
+
+specification {
+  element person {
+    style {
+      shape person
+      color green
+    }
+  }
+  element system {
+    style {
+      color primary
+    }
+  }
+  element externalSystem {
+    style {
+      color gray
+    }
+  }
+  element container {
+    style {
+      color blue
+    }
+  }
+  element store {
+    style {
+      shape storage
+      color indigo
+    }
+  }
+  element component {
+    style {
+      color sky
+    }
+  }
+  // A contract other components depend on (e.g. FaceEngine, FrameSource) —
+  // its description carries the signature.
+  element interface {
+    style {
+      shape component
+      color amber
+    }
+  }
+
+  deploymentNode host {
+    notation 'Physical host'
+  }
+
+  // Status tags — written only to status.c4 (mirrors state.md; never on model elements).
+  // #extra marks an element that exists in code but not in the target — added to status.c4 by
+  // /gdd:specstate via `extend <parent> { name = component '…' { #extra } }` (mirrors state.md ## EXTRA).
+  tag implemented {
+    color #16a34a
+  }
+  tag partial {
+    color #d97706
+  }
+  tag planned {
+    color #9ca3af
+  }
+  tag extra {
+    color #dc2626
+  }
+  // Task tags (#task_<file stem>) are declared in tasks.c4, written by /gdd:specplan.
+  // Context tags (optional)
+  tag legacy {
+    color #b91c1c
+  }
+
+  relationship http {
+    technology 'HTTP/JSON'
+  }
+  relationship rtsp {
+    technology 'RTSP/TCP'
+    line dotted
+  }
+}
+
+global {
+  // Gap at a glance: planned = muted gray, partial = dashed border; implemented keeps its kind colour.
+  style planned element.tag = #planned {
+    color muted
+    border dashed
+  }
+  style partial element.tag = #partial {
+    border dashed
+  }
+  style extra element.tag = #extra {
+    color red
+  }
+}

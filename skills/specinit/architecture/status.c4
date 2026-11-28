@@ -1,0 +1,15 @@
+// Implementation status — mirrors state.md. Written by /gdd:specstate and /gdd:specclose
+// (and /gdd:specadd, which only adds #planned for brand-new elements). Never hand-edit.
+// Exactly one tag per system / container / store / component / interface:
+//   #implemented | #partial (add metadata { status 'what is missing' }) | #planned
+// Code that exists but is not in the target (state.md ## EXTRA) is added here as a child
+// element tagged #extra, e.g.:
+//   extend app.api {
+//     legacyRoute = component 'Legacy route' { #extra  description 'what it is — remove or spec it' }
+//   }
+
+model {
+  extend app {
+    #planned
+  }
+}

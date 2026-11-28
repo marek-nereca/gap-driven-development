@@ -1,0 +1,15 @@
+{
+  "name": "architecture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "likec4 start",
+    "build": "likec4 build -o dist",
+    "validate": "likec4 validate",
+    "check": "likec4 validate && likec4 export json -o dist/model.json . && python3 check_spec_refs.py dist/model.json",
+    "tasks": "likec4 export json -o dist/model.json . && python3 gen_tasks.py"
+  },
+  "devDependencies": {
+    "likec4": "1.59.4"
+  }
+}

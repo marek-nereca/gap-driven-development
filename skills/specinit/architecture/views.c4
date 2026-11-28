@@ -1,0 +1,44 @@
+// Views: zoom levels (context → containers → components), flows, as-is, and the gap.
+// Three architectures, one model:
+//   reference (target, = spec.md)  : index, containers, per-container views — #extra excluded
+//   current   (as-is,  = state.md) : asis — everything not #planned, #extra included
+//   proposed  (per task, = tasks/) : task_* views in tasks.c4 (written by /gdd:specplan)
+// Add one `view <name> of app.<container>` per container, and `dynamic view` flows for key requests.
+
+views {
+
+  view index {
+    title '1 · System context'
+    include *
+    exclude * where tag is #extra
+    global style planned
+    global style partial
+  }
+
+  view containers of app {
+    title '2 · Containers'
+    include *
+    exclude * where tag is #extra
+    global style planned
+    global style partial
+  }
+
+  view asis {
+    title 'As-is · what runs today'
+    description 'Everything not #planned, plus #extra code that is not in the target (mirrors state.md incl. EXTRA)'
+    include app.**
+    exclude * where tag is #planned
+    global style partial
+    global style extra
+  }
+
+  view gap {
+    title 'Gap · build and remove'
+    description 'Not yet #implemented (planned, partial) plus #extra to remove'
+    include app.**
+    exclude * where tag is #implemented
+    global style planned
+    global style partial
+    global style extra
+  }
+}
